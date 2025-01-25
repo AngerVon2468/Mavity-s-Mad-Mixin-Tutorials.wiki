@@ -83,3 +83,27 @@ public void getWindowTitle(CallbackInfoReturnable<String> cir) {
     cir.setReturnValue("Yahaha :3");
 }
 ```
+Much nicer, but we can do better. Let's split it back to the annotation for now.
+```java
+@Inject(method = "getWindowTitle", at = @At("RETURN"), cancellable = true)
+```
+So, let's take a look at these annotation parameters.
+```java
+method = "getWindowTitle", at = @At("RETURN"), cancellable = true
+```
+Looks pretty familiar, we'll get to the changes in a bit. What we know hasn't changed is the targeted method, `getWindowTitle`, and the injection point, the final `return`.<br>
+But there is one change... `cancellable = true`. This definitely wasn't there before. So why now? Remember this for now, we'll come back to it when we start analysing the method.
+```java
+public void getWindowTitle(CallbackInfoReturnable<String> cir) {
+    cir.setReturnValue("Yahaha :3");
+}
+```
+So, the method. We have a `void` type now (non-returning), and the parameter has changed. Let's figure out how this works.<br>
+The class `CallbackInfoReturnable<>` has two methods we're going to look at for this tutorial, being `setReturnValue` and `getReturnValue`.<br>
+This allows us to effectively enact the same code as with MixinExtras, but instead of our method being returned, we're modifying a variable that can get and set the return value at will.<br>
+The reason I said to remember `cancellable = true` earlier, is because the method `setReturnValue` is technically cancelling the original `return`, and then redefining it, and calling it again.
+So effectively, we can replicate the original String parameter from the MixinExtras version of this tutorial, by invoking `getReturnValue`, and invoke the `return` part of the MixinExtras version by calling `setReturnValue`.<br>
+Again, I suggest messing around with this to see how stuff changes based on variables or method calls! Try things! Mess around and find out what does what!
+
+This concludes the Modifying Return Values tutorial, I hope this was useful, and helped you in some way. See you next time!<br>
+\- Mavity
