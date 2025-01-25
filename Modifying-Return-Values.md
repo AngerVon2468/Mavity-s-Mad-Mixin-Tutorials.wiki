@@ -5,7 +5,7 @@ When encountering a particularly annoying method which you wish to change in Min
 This can be done in two different ways, which are as follows:
 
 ## MixinExtras' `@ModifyReturnValue`
-Start by creating a new mixin. For both examples here we'll be using the hypothetical that you want to change the window title of Minecraft (because I can't be arsed to find something else to target here).
+Start by creating a new Mixin. For both examples here we'll be using the hypothetical that you want to change the window title of Minecraft (because I can't be arsed to find something else to target here).
 ```java
 // Mapped for Fabric's Yarn mappings (1.20.1), use https://linkie.shedaniel.dev/mappings to translate to other mappings.
 package com.example.examplemod.mixin;
@@ -55,4 +55,31 @@ The important thing here is that our injected method _returns a String_. So now,
 If you want to test this out further, try making it return differently based on boolean conditions, or do stuff to the original String to see how it ends p!
 ## Mixin's `@Inject`
 Assuming the same hypothetical, let's now attempt to modify the return value using Mixin's `@Inject`!
-Create a new mixin, and add the following code:
+Create a new Mixin, and add the following code:
+```java
+// Mapped for Fabric's Yarn mappings (1.20.1), use https://linkie.shedaniel.dev/mappings to translate to other mappings.
+package com.example.examplemod.mixin;
+
+import net.minecraft.client.MinecraftClient;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(MinecraftClient.class)
+public class WindowTitleMixin_Mixin {
+
+    @Inject(method = "getWindowTitle", at = @At("RETURN"), cancellable = true)
+    public void getWindowTitle(CallbackInfoReturnable<String> cir) {
+        cir.setReturnValue("Yahaha :3");
+    }
+}
+```
+Looks pretty different to doing it with MixinExtras, right? Don't worry, once you dissect it down, it becomes obvious how the two are alike.<br>
+Let's strip it down to just the method, because that's all that we care about right now.
+```java
+@Inject(method = "getWindowTitle", at = @At("RETURN"), cancellable = true)
+public void getWindowTitle(CallbackInfoReturnable<String> cir) {
+    cir.setReturnValue("Yahaha :3");
+}
+```
