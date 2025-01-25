@@ -50,5 +50,6 @@ public String getWindowTitle(String original) {
 }
 ```
 So, let's analyse. We know the original method returns a String, and we've injected our code at the final `return` of the method.<br>
-Notice in the parameters, that we have a string value passed in; This is the original value of `MinecraftClient#getWindowTitle`, and we can do all sorts of things with it. But what is most important, is that our injected method _returns a string_. So now, we have the original string value, and the ability to return whatever new value we want, or to just modify the old one with stuff like .replace(), .replaceAll(), and so on.<br>
-If you want to test this out further, try making it return differently based on boolean conditions, or do stuff to the orginal string to see how it ends p!
+Notice in the parameters, that we have a String value passed in; This is the original value of `MinecraftClient#getWindowTitle`, and we can do all sorts of things with it.<br>
+The important thing here is that our injected method _returns a String_. So now, we have the original String value, and the ability to return whatever new value we want, or to just modify the old one with stuff like .replace(), .replaceAll(), and so on.<br>
+If you want to test this out further, try making it return differently based on boolean conditions, or do stuff to the original String to see how it ends p!
