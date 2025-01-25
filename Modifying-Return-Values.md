@@ -20,7 +20,7 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 @Mixin(MinecraftClient.class)
 public class WindowTitleMixin {
 
-    @ModifyReturnValue(method = "getWindowTitle", at = @At(value = "RETURN"))
+    @ModifyReturnValue(method = "getWindowTitle", at = @At("RETURN"))
     public String getWindowTitle(String original) {
         return "Yahaha :3";
     }
@@ -28,19 +28,19 @@ public class WindowTitleMixin {
 ```
 This might look complicated at first, but let's break it down.
 ```java
-@ModifyReturnValue(method = "getWindowTitle", at = @At(value = "RETURN"))
+@ModifyReturnValue(method = "getWindowTitle", at = @At("RETURN"))
 public String getWindowTitle(String original) {
     return "Yahaha :3";
 }
 ```
 This is all the code we really need to pay attention to, so now let's break it down into two parts.
 ```java
-@ModifyReturnValue(method = "getWindowTitle", at = @At(value = "RETURN"))
+@ModifyReturnValue(method = "getWindowTitle", at = @At("RETURN"))
 ```
 This is the important part. Think of `@ModifyReturnValue` as `@Inject`, but made specifically to change the value of a given method.<br>
 So, dissecting this further, we can now take a look at what's _inside_ the annotation.
 ```java
-method = "getWindowTitle", at = @At(value = "RETURN")
+method = "getWindowTitle", at = @At("RETURN")
 ```
 This tells us that our targeted method is `getWindowTitle`, and we're injecting at the final `return` of the method. Seems simple now that we've stripped it down to just this, doesn't it?<br>
 Now let's take a look at the other part which we removed when inspecting this.
