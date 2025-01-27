@@ -52,5 +52,5 @@ Open back up `<yourmodidhere>.mixins.json`. In the `mixins` array, add a new str
 ``` 
 Now Mixin knows to load all modifications present from this class into Minecraft when we launch! Simple! You have now created a basic Mixin class that you can use to inject into Minecraft and other mods for it!
 
-This concludes the Creating A New Mixin tutorial, I hope this was useful, and helped you in some way. See you next time!
+This concludes the Creating A New Mixin tutorial, I hope this was useful, and helped you in some way. See you next time!<br>
 \- Mavity
